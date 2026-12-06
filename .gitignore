@@ -1,0 +1,7 @@
+.workbuddy/
+.slidep/
+*.workspace
+*.pdsbak
+~$*
+Thumbs.db
+.DS_Store
