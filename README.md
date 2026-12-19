@@ -1,17 +1,12 @@
 # computer-systems-learning
 
-《计算机组成与体系结构 II》课程实验资料。基于 Proteus 8.6 SP2 与 Multisim 14。
-
-三个实验依次覆盖总线与寄存器、加减法器、运算器与存储器数据通路。每个实验目录含可运行的 Proteus 工程和原理图，实验三另含 ROM 镜像与源码。
+基于 Proteus 8.6 SP2 与 Multisim 14。
 
 ## 目录
 
 ### exp1 总线和寄存器
 
 - `exp1/1.pdsprj`：Proteus 工程
-- `exp1/成品.pdf`：完整电路原理图
-- `exp1/成品.svg`：原理图矢量版
-- `exp1/实验一原理图.pdf`：讲义参考原理图
 
 核心器件为 74LS244 三态缓冲器、74LS373 与 74LS273 寄存器、74LS194 移位寄存器。
 
@@ -22,7 +17,6 @@
 ### exp2 串行及并行加法器
 
 - `exp2/exp2.pdsprj`：Proteus 工程
-- `exp2/exp2图.pdf`：完整电路原理图
 
 实验内容：用 4 位全加器搭建行波进位与先行进位两种加法器，对比延迟特性；用异或门改造出减法，M 控制加减切换；用 C4 与 C3 异或实现溢出检测。
 
@@ -33,8 +27,6 @@
 ### exp3 运算器、存储器及数据通路
 
 - `exp3/3.pdsprj`：Proteus 工程
-- `exp3/3.pdf`：实验讲义
-- `exp3/实验三原理图.pdf`：讲义参考原理图
 - `exp3/Debug.HEX`：2764 的 ROM 镜像，内容为 AA FF 55 01 A5 53
 - `exp3/Program.asm`：ROM 镜像源码
 - `exp3/newrom.asm`：ROM 镜像源码的另一版本
@@ -45,21 +37,7 @@
 
 实验内容分三段。第一段用 ALU 对 DR1 与 DR2 做与、或、异或、加、减，对 DR1 做取反、加 1、减 1、直通。第二段做存储器读写，把 ROM 的 AA 读出送 R0，再写入 RAM 的 80 单元。第三段做数据通路综合实验，把 A5H 与 53H 的八项运算结果依次存入 RAM 的 90H 至 97H 单元。
 
-两个容易踩的坑。一是 CN 相位与教材功能表相反，CN=0 时结果比 CN=1 多加 1，减法要置 CN=0。二是总线冲突，同一时刻 $SW_BUS$、R0_OE、ALU_OE 三个输出使能中最多一个为 0。
-
 ### digital-logic 数字逻辑
 
 - `digital-logic/与门.ms14`：与门原理图，Multisim 14
 - `digital-logic/同或.ms14`：同或门原理图，Multisim 14
-
-## 打开
-
-用 Proteus 8.6 SP2 打开对应实验目录下的 `.pdsprj`，按 F12 启动仿真。
-
-实验三需先双击 U9（2764），在 Image File 中加载 `Debug.HEX`，否则 ROM 无数据。加载后仿真消息会显示 `Loading HEX file 'Debug.HEX'`。
-
-Multisim 文件用 Multisim 14 打开。
-
-## 说明
-
-实验报告不入库。`.pdsbak` 与 `.workspace` 等临时文件由 `.gitignore` 排除。
